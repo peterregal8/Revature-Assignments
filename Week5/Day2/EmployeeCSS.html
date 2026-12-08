@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <style>
+        :root {
+            --primary-color: #3b2a8f;
+            --primary-light: #ece9fb;
+            --accent-color: #12c79a;
+            --text-color: #1f2333;
+            --text-muted: #6b7280;
+            --bg-color: #f7f7fb;
+            --card-bg: #ffffff;
+            --border-color: #e3e3ee;
+            --error-color: #e74c3c;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-pill: 999px;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --max-width: 720px;
+            --gap: 1.5rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        form {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        form ~ p,
+        body > p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        fieldset {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        legend {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            padding: 0 0.5rem;
+            position: relative;
+        }
+
+        legend::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+            margin-top: 4px;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-color);
+            background: var(--card-bg);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        input[type="date"] {
+            cursor: pointer;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.35rem;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-weight: 400;
+            cursor: pointer;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-pill);
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .radio-group label:hover,
+        .checkbox-group label:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+        }
+
+        .radio-group input:checked + label,
+        .checkbox-group label:has(input:checked) {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .radio-group input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .range-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.35rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--primary-color);
+        }
+
+        output {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 2.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .color-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        input[type="color"] {
+            width: 48px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+            cursor: pointer;
+        }
+
+        .confirm-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .confirm-row input[type="checkbox"] {
+            margin-top: 0.25rem;
+            accent-color: var(--primary-color);
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0fb488;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 1.25rem;
+        }
+
+        .form-grid .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            form {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid .full-width {
+                grid-column: span 1;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Registration</h1>
+    <p>Please complete the form to register a new employee.</p>
+
+    <form action="/register" method="post" name="registration" enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" name="firstName" id="firstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" name="lastName" id="lastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" name="dob" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <div class="radio-group">
+                        <input type="radio" name="gender" value="Male" id="male" required>
+                        <label for="male">Male</label>
+                        <input type="radio" name="gender" value="Female" id="female">
+                        <label for="female">Female</label>
+                        <input type="radio" name="gender" value="Other" id="other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact Information</legend>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" name="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" name="mobile" id="mobile" placeholder="10-digit number" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="address">Address</label>
+                    <textarea name="address" id="address" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" name="city" id="city">
+                </div>
+
+                <div class="form-group">
+                    <label for="postalCode">Postal Code</label>
+                    <input type="text" name="postalCode" id="postalCode" placeholder="6-digit PIN">
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Employment Information</legend>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="employeeId">Employee ID *</label>
+                    <input type="text" name="employeeId" id="employeeId" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select name="department" id="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Quality Assurance">Quality Assurance</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Cloud Operations">Cloud Operations</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="designation">Designation *</label>
+                    <input type="text" name="designation" id="designation" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateOfJoining">Date of Joining *</label>
+                    <input type="date" name="dateOfJoining" id="dateOfJoining" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Annual Salary (&#8377;)</label>
+                    <input type="text" name="salary" id="salary">
+                </div>
+
+                <div class="form-group">
+                    <label for="employmentType">Employment Type *</label>
+                    <select name="employmentType" id="employmentType" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="Full-Time">Full-Time</option>
+                        <option value="Part-Time">Part-Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Intern">Intern</option>
+                    </select>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Additional Details</legend>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="photo">Upload Employee Photo</label>
+                    <input type="file" name="photo" id="photo" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="idCardColor">Preferred ID Card Colour</label>
+                    <div class="color-wrapper">
+                        <input type="color" name="idCardColor" id="idCardColor" value="#3b2a8f">
+                        <span class="color-label">Pick a colour</span>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="experience">Years of Experience</label>
+                    <div class="range-display">
+                        <input type="range" name="experience" id="experience" min="0" max="30" value="2"
+                               oninput="document.getElementById('expOutput').value = this.value">
+                        <output id="expOutput">2</output>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Skills</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="skills" value="Java"> Java</label>
+                        <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                        <label><input type="checkbox" name="skills" value="React"> React</label>
+                        <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+                        <label><input type="checkbox" name="skills" value="Cloud"> Cloud</label>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <div class="confirm-row">
+            <input type="checkbox" name="confirm" id="confirm" required>
+            <label for="confirm">I confirm that the information provided is correct. *</label>
+        </div>
+
+        <div class="button-row">
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Register Employee</button>
+        </div>
+
+    </form>
+
+</body>
+
+</html>
