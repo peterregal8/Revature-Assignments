@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        /* Bigger checkbox */
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* Task row styling */
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-top: 8px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .task-item span {
+            flex: 1;
+        }
+
+        .task-item button {
+            padding: 4px 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>To-Do App</h2>
+
+    <div id="taskBox">
+        <h2 id="heading">Add Task</h2>
+        <form id="taskForm">
+            <label>Task Name</label>
+            <input type="text" id="taskName">
+            <button type="submit" id="taskBtn">Add</button>
+        </form>
+        <p id="message"></p>
+    </div>
+
+    <div id="details"></div>
+
+    <script>
+        let taskFormEl = document.getElementById("taskForm");
+        let taskNameEl = document.getElementById("taskName");
+        let detailsEl = document.getElementById("details");
+        let messageEl = document.getElementById("message");
+
+        let tasks = [];
+
+        taskFormEl.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            let name = taskNameEl.value.trim();
+
+            if (name === "") {
+                messageEl.textContent = "Please enter a task!";
+                return;
+            }
+            if (name.length > 25) {
+                messageEl.textContent = "Task must be 25 characters or less!";
+                return;
+            }
+
+            tasks.push({ name: name, completed: false });
+            messageEl.textContent = "Task added!";
+            taskNameEl.value = "";
+            displayTasks();
+        });
+
+        function displayTasks() {
+            detailsEl.innerHTML = "";
+
+            for (let i = 0; i < tasks.length; i++) {
+                let div = document.createElement("div");
+                div.className = "task-item";
+
+                // FIX: Changed from createElement("button") to createElement("input")
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = tasks[i].completed;
+                checkbox.addEventListener("change", function () {
+                    tasks[i].completed = checkbox.checked;
+                    messageEl.textContent = checkbox.checked ? "Task marked complete!" : "Task marked incomplete!";
+                    displayTasks();
+                });
+
+                let span = document.createElement("span");
+                span.textContent = tasks[i].name;
+                if (tasks[i].completed) {
+                    span.className = "completed";
+                }
+
+                let delBtn = document.createElement("button");
+                delBtn.textContent = "Delete";
+                delBtn.addEventListener("click", function () {
+                    tasks.splice(i, 1);
+                    messageEl.textContent = "Task deleted!";
+                    displayTasks();
+                });
+
+                div.appendChild(checkbox);
+                div.appendChild(span);
+                div.appendChild(delBtn);
+                detailsEl.appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>
