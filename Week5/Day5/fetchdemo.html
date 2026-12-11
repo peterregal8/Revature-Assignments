@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Demo</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            color:rgb(8, 8, 8)
+        }
+        h2 {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h2>Fetch Demo</h2>
+    <button onclick="getUser()">Get User</button>
+
+    <div id="result">
+
+    </div>
+
+    <script>
+
+        function getUser() {
+            // get json data
+            fetch("https://jsonplaceholder.typicode.com/users")
+            // fetch returns a promise
+            // converts response to json format
+            .then(response => {
+                response.json()
+                .then(data => {
+                    let output = "";
+                    data.forEach(user => {
+                        output += "<p><ul>";
+                        output += "<li>ID: " + user.id + "</li>";
+                        output += "<li>Name: " + user.name + "</li>";
+                        output += "<li>Username: " + user.username + "</li>";
+                        output += "<li>Email: " + user.email + "</li>";
+                        output += "<li>Address: " + "</li><ul>";
+                        output += "<li>Street: " + user.address.street + "</li>";
+                        output += "<li>Suite: " + user.address.suite + "</li>";
+                        output += "<li>City: " + user.address.city + "</li>";
+                        output += "<li>Zipcode: " + user.address.zipcode + "</li>"
+                        output += "<li>Geo: </li><ul>";
+                        output += "<li>Lat: " + user.address.geo.lat + "</li>";
+                        output += "<li>Lng: " + user.address.geo.lng + "</li></ul></ul>";
+                        output += "<li>Phone: " + user.phone + "</li>";
+                        output += "<li>Website: " + user.website + "</li>";
+                        output += "<li>Company: </li><ul>";
+                        output += "<li>Name: " + user.company.name + "</li>";
+                        output += "<li>Catch phrase: " + user.company.catchPhrase + "</li>";
+                        output += "<li>BS: " + user.company.bs + "</li></ul></ul>";
+                        output += "</ul></p><hr>";
+                    });
+                    document.getElementById("result").innerHTML = output;
+                    console.log("Success");
+                })
+            .catch((error) => {
+                console.log(`Error: ${error}`);
+            })
+            })
+        }
+    </script>
+</body>
+</html>
