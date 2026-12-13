@@ -1,0 +1,21 @@
+<configuration>
+
+    <!-- Detailed operational and diagnostic logging -->
+    <appender name="FILE"
+              class="ch.qos.logback.core.FileAppender">
+
+        <file>banking.log</file>
+        <append>true</append>
+
+        <encoder>
+            <pattern>%date %level [%thread] %logger{10} [%file:%line] - %msg%n%ex</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- Logger output is file-only; the console is reserved for user-facing messages -->
+    <root level="TRACE">
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
