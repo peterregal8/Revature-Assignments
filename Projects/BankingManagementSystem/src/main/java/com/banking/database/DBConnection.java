@@ -65,49 +65,9 @@ public class DBConnection {
 			throw new IllegalStateException("Unable to connect to the configured database", e);
 		}
 	}
-
-	public List<Account> getAllAccounts() {
-		String sql = "SELECT account_number, customer_id, account_type, balance, created_date FROM accounts";
-		List<Account> accounts = new ArrayList<>();
-
-		try (Connection conn = getConnection();
-			 Statement statement = conn.createStatement();
-			 ResultSet result = statement.executeQuery(sql)) {
-			while (result.next()) {
-				accounts.add(mapRowToAccount(result));
-			}
-			logger.debug("Retrieved {} accounts", accounts.size());
-		} catch (SQLException e) {
-			logDatabaseError("retrieve all accounts", e);
-		}
-
-		return accounts;
-	}
-
-	public List<Transaction> getAllTransactionsForAccount(Account account) {
-		if (account == null) {
-			throw new IllegalArgumentException("Account must not be null when retrieving transactions");
-		}
-
-		String sql = "SELECT transaction_id, account_number, transaction_type, amount, transaction_reference, transaction_direction, transaction_date FROM transactions WHERE account_number=?";
-		List<Transaction> transactions = new ArrayList<>();
-
-		try (Connection conn = getConnection();
-			 PreparedStatement statement = conn.prepareStatement(sql)) {
-			statement.setLong(1, account.getAccountNumber());
-			try (ResultSet result = statement.executeQuery()) {
-				while (result.next()) {
-					transactions.add(mapRowToTransaction(result));
-				}
-			}
-			logger.debug("Retrieved {} transactions for account {}", transactions.size(), account.getAccountNumber());
-		} catch (SQLException e) {
-			logDatabaseError("retrieve transactions for account " + account.getAccountNumber(), e);
-		}
-
-		return transactions;
-	}
-
+	
+	// ── Customer operations ──────────────────────────────────────────────
+	
 	public Customer getCustomerByID(int customerId) throws InvalidAccountException {
 		String sql = "SELECT customer_id, customer_name, email, phone FROM customers WHERE customer_id=?";
 
@@ -128,28 +88,7 @@ public class DBConnection {
 			throw new InvalidAccountException("Unable to retrieve customer " + customerId + " because of a database error", e);
 		}
 	}
-
-	public Account getAccountByNumber(long accountNumber) throws InvalidAccountException {
-		String sql = "SELECT account_number, customer_id, account_type, balance, created_date FROM accounts WHERE account_number=?";
-
-		try (Connection conn = getConnection();
-			 PreparedStatement statement = conn.prepareStatement(sql)) {
-			statement.setLong(1, accountNumber);
-			try (ResultSet result = statement.executeQuery()) {
-				if (result.next()) {
-					Account account = mapRowToAccount(result);
-					logger.debug("Retrieved account {}", accountNumber);
-					return account;
-				}
-			}
-			logger.warn("Account {} was not found", accountNumber);
-			throw new InvalidAccountException("Account " + accountNumber + " not found");
-		} catch (SQLException e) {
-			logDatabaseError("retrieve account " + accountNumber, e);
-			throw new InvalidAccountException("Unable to retrieve account " + accountNumber + " because of a database error", e);
-		}
-	}
-
+	
 	public boolean insertCustomer(Customer customer) {
 		if (customer == null) {
 			throw new IllegalArgumentException("Customer must not be null");
@@ -178,6 +117,54 @@ public class DBConnection {
 			throw createCustomerInsertException(customer, e);
 		}
 		return false;
+	}
+	
+    // ── Account operations ───────────────────────────────────────────────
+
+    public List<Account> getAccountsByCustomerId(int customerId) {
+        String sql = "SELECT account_number, customer_id, account_type, balance, created_date "
+                   + "FROM accounts WHERE customer_id = ? ORDER BY created_date";
+        List<Account> accounts = new ArrayList<>();
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, customerId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    accounts.add(mapRowToAccount(rs));
+                }
+            }
+
+            logger.debug("Retrieved {} accounts for customer {}", accounts.size(), customerId);
+            return accounts;
+
+        } catch (SQLException e) {
+            logDatabaseError("retrieve accounts for customer " + customerId, e);
+            throw new DatabaseOperationException("Unable to retrieve accounts for customer " + customerId, e);
+        }
+    }
+
+	public Account getAccountByNumber(long accountNumber) throws InvalidAccountException {
+		String sql = "SELECT account_number, customer_id, account_type, balance, created_date FROM accounts WHERE account_number=?";
+
+		try (Connection conn = getConnection();
+			 PreparedStatement statement = conn.prepareStatement(sql)) {
+			statement.setLong(1, accountNumber);
+			try (ResultSet result = statement.executeQuery()) {
+				if (result.next()) {
+					Account account = mapRowToAccount(result);
+					logger.debug("Retrieved account {}", accountNumber);
+					return account;
+				}
+			}
+			logger.warn("Account {} was not found", accountNumber);
+			throw new InvalidAccountException("Account " + accountNumber + " not found");
+		} catch (SQLException e) {
+			logDatabaseError("retrieve account " + accountNumber, e);
+			throw new InvalidAccountException("Unable to retrieve account " + accountNumber + " because of a database error", e);
+		}
 	}
 
 
@@ -250,6 +237,8 @@ public class DBConnection {
 				+ (exception.getMessage() == null ? "unknown database failure" : exception.getMessage()),
 			exception);
 	}
+	
+    // ── Transaction-aware operations (called within a service-managed transaction) ──
 
 	public void deposit(Account account, BigDecimal amount) throws InsufficientBalanceException {
 		validateTransaction(account, amount);
@@ -429,6 +418,34 @@ public class DBConnection {
 			throw new IllegalStateException("Unable to access the database while completing the transfer", e);
 		}
 	}
+	
+    // ── Transaction history ──────────────────────────────────────────────
+	
+	public List<Transaction> getAllTransactionsForAccount(Account account) {
+		if (account == null) {
+			throw new IllegalArgumentException("Account must not be null when retrieving transactions");
+		}
+
+		String sql = "SELECT transaction_id, account_number, transaction_type, amount, transaction_reference, transaction_direction, transaction_date FROM transactions WHERE account_number=?";
+		List<Transaction> transactions = new ArrayList<>();
+
+		try (Connection conn = getConnection();
+			 PreparedStatement statement = conn.prepareStatement(sql)) {
+			statement.setLong(1, account.getAccountNumber());
+			try (ResultSet result = statement.executeQuery()) {
+				while (result.next()) {
+					transactions.add(mapRowToTransaction(result));
+				}
+			}
+			logger.debug("Retrieved {} transactions for account {}", transactions.size(), account.getAccountNumber());
+		} catch (SQLException e) {
+			logDatabaseError("retrieve transactions for account " + account.getAccountNumber(), e);
+		}
+
+		return transactions;
+	}
+	
+    // ── Helpers ──────────────────────────────────────────────────────────
 
 	private void validateTransaction(Account account, BigDecimal amount) {
 		if (account == null) {
@@ -468,50 +485,46 @@ public class DBConnection {
 		logger.error("Database operation failed while attempting to {}. SQL state: {}, error code: {}",
 			operation, exception.getSQLState(), exception.getErrorCode(), exception);
 	}
+	
+    // ── Row mappers ──────────────────────────────────────────────────────
 
-	private Account mapRowToAccount(ResultSet result) throws SQLException {
-		long accountNumber = result.getLong("account_number");
-		int customerId = result.getInt("customer_id");
-		String accountType = result.getString("account_type");
-		BigDecimal balance = result.getBigDecimal("balance");
-		Date createdDate = result.getDate("created_date");
+   private Account mapRowToAccount(ResultSet rs) throws SQLException {
+        String accountType = rs.getString("account_type");
+        int customerId = rs.getInt("customer_id");
+        Date createdDate = rs.getDate("created_date");
 
-		Account account;
-		if ("Savings".equals(accountType)) {
-			account = new SavingsAccount(customerId, createdDate);
-		} else {
-			account = new CurrentAccount(customerId, createdDate);
-		}
+        Account account;
+        if ("Savings".equals(accountType)) {
+            account = new SavingsAccount(customerId, createdDate);
+        } else {
+            account = new CurrentAccount(customerId, createdDate);
+        }
 
-		account.setAccountNumber(accountNumber);
-		account.setBalance(balance);
-		account.setCustomerId(customerId);
-		return account;
-	}
+        account.setAccountNumber(rs.getLong("account_number"));
+        account.setBalance(rs.getBigDecimal("balance"));
+        return account;
+    }
 
-	private Customer mapRowToCustomer(ResultSet result) throws SQLException {
-		int customerId = result.getInt("customer_id");
-		String customerName = result.getString("customer_name");
-		String email = result.getString("email");
-		String phone = result.getString("phone");
+    private Customer mapRowToCustomer(ResultSet rs) throws SQLException {
+        Customer customer = new Customer(
+            rs.getString("customer_name"),
+            rs.getString("email"),
+            rs.getString("phone")
+        );
+        customer.setCustomerId(rs.getInt("customer_id"));
+        return customer;
+    }
 
-		Customer customer = new Customer(customerName, email, phone);
-		customer.setCustomerId(customerId);
-		return customer;
-	}
-
-	private Transaction mapRowToTransaction(ResultSet result) throws SQLException {
-		int transactionId = result.getInt("transaction_id");
-		long accountNumber = result.getLong("account_number");
-		String transactionType = result.getString("transaction_type");
-		BigDecimal amount = result.getBigDecimal("amount");
-		String transactionReference = result.getString("transaction_reference");
-		String transactionDirection = result.getString("transaction_direction");
-		Timestamp transactionDate = result.getTimestamp("transaction_date");
-
-		Transaction transaction = new Transaction(accountNumber, transactionType, amount,
-			transactionReference, transactionDirection, transactionDate);
-		transaction.setTransactionId(transactionId);
-		return transaction;
+    private Transaction mapRowToTransaction(ResultSet rs) throws SQLException {
+        Transaction transaction = new Transaction(
+            rs.getLong("account_number"),
+            rs.getString("transaction_type"),
+            rs.getBigDecimal("amount"),
+            rs.getString("transaction_reference"),
+            rs.getString("transaction_direction"),
+            rs.getTimestamp("transaction_date")
+        );
+        transaction.setTransactionId(rs.getInt("transaction_id"));
+        return transaction;
 	}
 }

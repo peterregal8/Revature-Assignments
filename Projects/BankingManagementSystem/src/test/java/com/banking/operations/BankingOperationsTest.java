@@ -165,7 +165,7 @@ public class BankingOperationsTest {
         Customer customer = new Customer("Peter", "peter@example.com", "123-456-7890");
         customer.setCustomerId(7);
         when(database.getCustomerByID(7)).thenReturn(customer);
-        when(database.getAllAccounts()).thenReturn(List.of());
+        when(database.getAccountsByCustomerId(7)).thenReturn(List.of());
 
         String output = captureOutput(() -> operations.viewCustomerDetails());
 

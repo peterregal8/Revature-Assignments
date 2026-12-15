@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
@@ -215,24 +216,25 @@ public class DBConnectionTest {
     }
 
     @Test
-    @DisplayName("getAllAccounts maps and returns every account row")
-    void getAllAccounts_success() throws Exception {
-        // Branch: Statement executes and ResultSet contains multiple rows.
+    @DisplayName("getAccountsByCustomerId maps and returns every account row")
+    void getAccountsByCustomerId_success() throws Exception {
+        // Branch: PreparedStatement executes and ResultSet contains multiple rows.
         Connection connection = mock(Connection.class);
-        Statement statement = mock(Statement.class);
+        PreparedStatement statement = mock(PreparedStatement.class);
         ResultSet result = mock(ResultSet.class);
-        when(connection.createStatement()).thenReturn(statement);
-        when(statement.executeQuery(anyString())).thenReturn(result);
+        when(connection.prepareStatement(anyString())).thenReturn(statement);
+        when(statement.executeQuery()).thenReturn(result);
         when(result.next()).thenReturn(true, true, false);
         when(result.getLong("account_number")).thenReturn(100L, 200L);
-        when(result.getInt("customer_id")).thenReturn(1, 2);
+        when(result.getInt("customer_id")).thenReturn(1, 1);
         when(result.getString("account_type")).thenReturn("Savings", "Current");
         when(result.getBigDecimal("balance")).thenReturn(BigDecimal.valueOf(100), BigDecimal.ZERO);
         when(result.getDate("created_date")).thenReturn(Date.valueOf("2026-12-09"));
 
-        var accounts = databaseWith(connection).getAllAccounts();
+        var accounts = databaseWith(connection).getAccountsByCustomerId(1);
 
         assertEquals(2, accounts.size());
+        verify(statement).setInt(1, 1);
     }
 
     @Test

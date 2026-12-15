@@ -92,10 +92,7 @@ public class BankingOperations implements BankOperations {
 			
 			customerObj.printCustomerDetails();
 			
-			List<Account> allAccounts = db.getAllAccounts();
-			List<Account> customerAccounts = allAccounts.stream()
-								.filter(a -> a.getCustomerId() == customerObj.getCustomerId())
-								.toList();
+			List<Account> customerAccounts = db.getAccountsByCustomerId(customerId);
 			
 			if (customerAccounts.isEmpty()) {
 				System.out.println("\nNo accounts for this customer yet");
