@@ -80,15 +80,16 @@
 			</plugin>
 			
 			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.2.5</version>
-				<configuration>
-					<!-- Run only the test suite, so each test runs once -->
-					<includes>
-						<include>**/MyTestSuite.java</include>
-					</includes>
-				</configuration>
+			    <groupId>org.apache.maven.plugins</groupId>
+			    <artifactId>maven-surefire-plugin</artifactId>
+			    <version>3.2.5</version>
+			    <configuration>
+			        <argLine>
+			            -javaagent:${settings.localRepository}/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar
+			            -Xshare:off
+			            ${argLine}
+			        </argLine>
+			    </configuration>
 			</plugin>
 			
 			<plugin>
