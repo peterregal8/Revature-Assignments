@@ -238,7 +238,7 @@ public class DBConnection {
 			exception);
 	}
 	
-    // ── Transaction-aware operations (called within a service-managed transaction) ──
+    // ── Transaction operations ────────────────────────────────────────────────────────────────
 
 	public void deposit(Account account, BigDecimal amount) throws InsufficientBalanceException {
 		validateTransaction(account, amount);
