@@ -46,8 +46,6 @@ Rules:
 - Cover every branch of every method, including edge cases. 
 - Write descriptive comments mentioning which branch each test covers.
 
-I had Claude fact-check Copilot and it added a few extra tests that were missed.
-
 
 
 
@@ -57,42 +55,18 @@ Prompt: You are a senior Java database analyst. Use the SLF4J Logging API to dis
 logging for application behavior, database errors, exceptions, and operational events. 
 Keep logging logic separate from database operations to maintain clean separation of concerns. 
 Ensure all exceptions thrown display a meaningful message instead of just printing the stack trace.
-
-Copilot:
-Changes Implemented
-
-Updated DBConnection.java to:
-
-	•  Added SLF4J logging using LoggerFactory.
-	•  Replaced System.out.println and printStackTrace() usage.
-	•  Added INFO, WARN, DEBUG, and ERROR operational logging.
-	•  Added contextual rollback logging for deposits, withdrawals, and transfers.
-	•  Added transaction and null-argument validation.
-	•  Improved database configuration and connection error messages.
-	•  Added meaningful SQL error details, including SQL state and error code.
-	•  Replaced swallowed database exceptions with meaningful IllegalStateException or domain exceptions.
-	•  Changed database property loading to use the classpath.
-
-Updated both banking exceptions to support underlying causes:
-
-	•  InvalidAccountException
-	•  InsufficientBalanceException
 	
 Followup: The detailed logs should only be appended to the external file. 
 Console logs should be in a user friendly format when the operation succeeds.
+	
+	
+6. Objective: Check for code smells throughout the project
 
-Copilot:
-Updated
+Prompt: You are a senior Java reviewer. List code smells that you can see in this project,
+ranked by impact. Don't change any code yet, but explain your reasoning for every problem that you see.
 
-	•  Configured logback.xml so detailed TRACE/DEBUG/INFO/ERROR logs are written only to banking.log.
-	•  Console output now shows only concise WARN and ERROR messages.
-	•  Added friendly success messages for:
-	•  Customer creation
-	•  Account creation
-	•  Deposits
-	•  Withdrawals
-	•  Transfers
-	•  Updated insert methods to indicate database success or failure.
+
+Followup: Now fix the code smells by refactoring code and following proper coding standards.
 	
 
 
