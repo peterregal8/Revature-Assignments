@@ -131,7 +131,7 @@ public class Transaction {
 	    String date = transactionDate == null ? "-" : transactionDate.toString();
 
 	    System.out.printf(
-	        "| %-24s | %-15s | %13s | %-12s |%n",
+	        "| %-24s | %-15s | %14s | %-12s |%n",
 	        date,
 	        type,
 	        String.format("$%.2f", amount),

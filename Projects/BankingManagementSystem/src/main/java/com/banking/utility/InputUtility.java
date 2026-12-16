@@ -14,8 +14,13 @@ public class InputUtility {
             String input = sc.nextLine().trim();
 
             if (input.isEmpty()) {
-                System.out.println("Please input a number!");
+                System.out.println("You cannot input an empty line.");
                 continue;
+            }
+            
+            if (!input.matches("-?\\d+")) {
+            	System.out.println("You cannot input a string.");
+            	continue;
             }
 
             try {
@@ -26,7 +31,7 @@ public class InputUtility {
                     return choice;
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Please input a number!");
+                System.out.println("Please input an integer between " + lower + " and " + upper);
             }
         }
     }
@@ -37,8 +42,13 @@ public class InputUtility {
             String input = sc.nextLine().trim();
 
             if (input.isEmpty()) {
-                System.out.println("Please input a number!");
+                System.out.println("You cannot input an empty line.");
                 continue;
+            }
+            
+            if (!input.matches("-?\\d+")) {
+            	System.out.println("You cannot input a string.");
+            	continue;
             }
 
             try {
@@ -49,7 +59,7 @@ public class InputUtility {
                     return choice;
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Please input a number!");
+                System.out.println("Please input an integer.");
             }
         }
     }
@@ -71,13 +81,19 @@ public class InputUtility {
                     System.out.println("Please input a positive amount");
                     continue;
                 }
-
+                
                 if (amount.scale() > 2) {
                     System.out.println("Amount can have at most 2 decimal places");
                     continue;
                 }
+                
+                BigDecimal newAmount = amount.setScale(2, java.math.RoundingMode.UNNECESSARY);
+                if (newAmount.compareTo(BigDecimal.valueOf(9999999999.99)) > 0) {
+                	System.out.println("Amount is too large");
+                	continue;
+                }
 
-                return amount.setScale(2, java.math.RoundingMode.UNNECESSARY);
+                return newAmount;
             } catch (NumberFormatException e) {
                 System.out.println("Please input a valid cash amount!");
             }
@@ -112,6 +128,11 @@ public class InputUtility {
             System.out.print(prompt);
             String name = sc.nextLine().trim();
 
+            if (name.matches(".*\\d.*")) {
+                System.out.println("Name cannot contain numbers");
+                continue;
+            }
+
             if (name.length() >= 3) {
                 return name;
             }
@@ -121,10 +142,8 @@ public class InputUtility {
     }
 
     public static String getEmailInput(String prompt) {
-        // [A-Za-z]{3,} = at least 3 before @
-        // [A-Za-z0-9.-]{3,} = at least 3 between @ and .
-        // [A-Za-z]{2,} = at least 2 after .
-        String emailRegex = "^[A-Za-z]{3,}@[A-Za-z0-9.-]{3,}\\.[A-Za-z]{2,}$";
+        // Gmail local part must contain at least five characters.
+        String emailRegex = "^[A-Za-z0-9]{5,}@gmail\\.com$";
 
         while (true) {
             System.out.print(prompt);
@@ -134,7 +153,7 @@ public class InputUtility {
                 return email;
             }
 
-            System.out.println("Please enter a valid email address");
+            System.out.println("Please enter a valid Gmail address with at least 5 characters before @gmail.com");
         }
     }
 
@@ -171,4 +190,3 @@ public class InputUtility {
         }
     }
 }
-

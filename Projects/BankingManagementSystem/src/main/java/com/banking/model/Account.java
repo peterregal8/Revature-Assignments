@@ -58,7 +58,7 @@ public abstract class Account {
 	
 	public void displayDetails() {
 		System.out.printf(
-		        "| %-10s | %-15s | %-9s | %12s |",
+		        "| %-10s | %-15s | %-9s | %14s |",
 		        accountNumber,
 		        getType() + " account",
 		        createdDate,
