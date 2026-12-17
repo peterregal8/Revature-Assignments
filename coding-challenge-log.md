@@ -6,4 +6,5 @@
 | 4 | Count Subarrays of Length Three With a Condition | Easy | 2026-12-10 | Java | [LeetCode](https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/) |
 | 5 | Two Sum | Easy | 2026-12-11 | Java | [LeetCode](https://leetcode.com/problems/two-sum/) |
 | 6 | Palindrome Number | Easy | 2026-12-14 | Java | [LeetCode](https://leetcode.com/problems/palindrome-number/description/) |
-| 7 | Longest Substring Without Repeating Characters | Medium | 2026-12-15 | Java | [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/)
+| 7 | Longest Substring Without Repeating Characters | Medium | 2026-12-15 | Java | [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/) |
+| 8 | Longest Palindromic Substring | Medium | 2026-12-16 | Java | [LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) |
