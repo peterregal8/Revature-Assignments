@@ -9,3 +9,4 @@
 | 7 | Longest Substring Without Repeating Characters | Medium | 2026-12-15 | Java | [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/) |
 | 8 | Longest Palindromic Substring | Medium | 2026-12-16 | Java | [LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) |
 | 9 | Smallest Value of the Rearranged Number | Medium | 2026-12-17 | Java | [LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/description/) |
+| 10 | Sort Array By Absolute Value | Easy | 2026-12-18 | Java | [LeetCode](https://leetcode.com/problems/sort-array-by-absolute-value/description/) (actually did it on another site because LC paywalled it)
