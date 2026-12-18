@@ -8,3 +8,4 @@
 | 6 | Palindrome Number | Easy | 2026-12-14 | Java | [LeetCode](https://leetcode.com/problems/palindrome-number/description/) |
 | 7 | Longest Substring Without Repeating Characters | Medium | 2026-12-15 | Java | [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/) |
 | 8 | Longest Palindromic Substring | Medium | 2026-12-16 | Java | [LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) |
+| 9 | Smallest Value of the Rearranged Number | Medium | 2026-12-17 | Java | [LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/description/) |
