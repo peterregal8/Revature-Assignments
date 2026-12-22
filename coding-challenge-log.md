@@ -11,3 +11,4 @@
 | 9 | Smallest Value of the Rearranged Number | Medium | 2026-12-17 | Java | [LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/description/) |
 | 10 | Sort Array By Absolute Value | Easy | 2026-12-18 | Java | [LeetCode](https://leetcode.com/problems/sort-array-by-absolute-value/description/) (actually did it on another site because LC paywalled it) |
 | 11 | Move Zeroes | Easy | 2026-12-19 | Java | [LeetCode](https://leetcode.com/problems/move-zeroes/description/) |
+| 12 | Sum of Subarray Ranges | Medium | 2026-12-20 | Java | [LeetCode](https://leetcode.com/problems/sum-of-subarray-ranges/description/) |
