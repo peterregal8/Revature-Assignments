@@ -1,5 +1,6 @@
 */.DS_Store
 .DS_Store
+Projects/BankingManagementSystem/target
 node_modules
 package-lock.json
 package.json
