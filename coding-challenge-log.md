@@ -14,3 +14,4 @@
 | 12 | Sum of Subarray Ranges | Medium | 2026-12-22 | Java | [LeetCode](https://leetcode.com/problems/sum-of-subarray-ranges/description/) |
 | 13 | Longest Consecutive Sequence | Medium | 2026-12-23 | Java | [LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/description/?envType=problem-list-v2&envId=oizxjoit) |
 | 14 | Best Time to Buy and Sell Stock | Easy | 2026-12-24 | Java | [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/) |
+| 15 | Fibonacci Number | Easy | 2026-12-28 | Java | [LeetCode](https://leetcode.com/problems/fibonacci-number/description/) |
