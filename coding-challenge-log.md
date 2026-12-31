@@ -15,3 +15,5 @@
 | 13 | Longest Consecutive Sequence | Medium | 2026-12-23 | Java | [LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/description/?envType=problem-list-v2&envId=oizxjoit) |
 | 14 | Best Time to Buy and Sell Stock | Easy | 2026-12-24 | Java | [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/) |
 | 15 | Fibonacci Number | Easy | 2026-12-28 | Java | [LeetCode](https://leetcode.com/problems/fibonacci-number/description/) |
+| 16 | Java Lambda Expressions | Medium | 2026-12-29 | Java | [HackerRank](https://www.hackerrank.com/challenges/java-lambda-expressions/problem?isFullScreen=true) |
+| 17 | Subarray Sum Equals K | Medium | 2026-12-30 | Java | [LeetCode](https://leetcode.com/problems/subarray-sum-equals-k/) |
